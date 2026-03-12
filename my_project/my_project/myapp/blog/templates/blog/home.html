@@ -1,0 +1,37 @@
+{% extends "blog/base.html" %}
+
+{% block content %}
+
+<h1>Olá {{ usuario }}</h1>
+
+<p>Data atual: {{ data_atual }}</p>
+
+{% if is_logged_in %}
+<p>Bem-vindo de volta!</p>
+{% else %}
+<p>Faça login para continuar.</p>
+{% endif %}
+
+{% if role == "admin" %}
+<p>Você é administrador.</p>
+{% else %}
+<p>Você é usuário.</p>
+{% endif %}
+
+<h2>Produtos</h2>
+
+<table border="1">
+<tr>
+    <th>Nome</th>
+    <th>Preço</th>
+</tr>
+
+{% for produto in produtos %}
+<tr>
+    <td>{{ produto.nome }}</td>
+    <td>{{ produto.preco }}</td>
+</tr>
+{% endfor %}
+</table>
+
+{% endblock %}
